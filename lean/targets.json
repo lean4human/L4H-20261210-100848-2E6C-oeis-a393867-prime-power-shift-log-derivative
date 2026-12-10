@@ -24,6 +24,30 @@
           "value": "这个猜想把 OEIS A393866 递推式中的质数指数与相应对数导数系数的整除性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence includes m = 1. A393867 has offset one, and the divisibility conjecture begins at n = 2. Each n−1 index is well-defined in that range.",
+        "correspondence": {
+          "conclusion": "For every integer n strictly greater than one, the nth prime divides the degree n−1 coefficient of the formal logarithmic derivative over ℤ.",
+          "correspondence": "The README gives identical domains and bounds to Target.lean. The source PROG multiplies F′/F by x, which accounts for the degree n−1 used in Lean.",
+          "definitions": "The A393866 normalized integer formal series satisfies the coefficient recurrence and determines A393867 by the coefficient of degree n−1 of F′/F.",
+          "hypotheses": "The series belongs to PowerSeries ℤ, its constant coefficient equals one, and the A393866 equation holds for every positive integer recurrence index.",
+          "reviewer": "site-review-yxP-oaFAJ8uAZ2boDNKN1SDc3rC5snKKSszy-v8nay8",
+          "scope": "The complete first COMMENTS conjecture is registered. The second COMMENT on oddness is an independent target with its own permanent problem ID.",
+          "source_statement": "A393867 COMMENTS first entry states “Conjecture: a(n) is divisible by prime(n) for n > 1.” The same source specifies the series and offset."
+        },
+        "dependencies": "Target imports Mathlib power series derivative, inverse and prime counting modules. The fixed upstream theorem supplies a complete positive-direction solution via the same definitions.",
+        "domains": "All series and sequence coefficients are integers, with natural numbers representing the positive recurrence and term indices.",
+        "evidence": {
+          "audit_sha256": "d96f2e4c38255525b0e515047e96a9227f02d3eaa5d5cdc226ca2b789fdf183d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f93532959b57c176445ad2a217f32638b276b14c5b54c1088d480623e647daa"
+        },
+        "nonvacuity": "The fixed upstream generating_equation establishes existence of the normalized integer series and generating_unique establishes its uniqueness.",
+        "preparer": "site-publication-19183b4f5c10fb9289cab6842ee3593485a2e0a1",
+        "reviewer": "site-review-yxP-oaFAJ8uAZ2boDNKN1SDc3rC5snKKSszy-v8nay8",
+        "source_sha256": "bca736667477dd1f0bb81390143789a7b476e463f40987303a562597020dc763",
+        "target_digest": "88cfb1614a339912de12d4d888e235e776758077fbb5739ae0c711009d4ffa42"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "19183b4f5c10fb9289cab6842ee3593485a2e0a1",
         "sha256": "bca736667477dd1f0bb81390143789a7b476e463f40987303a562597020dc763"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "88cfb1614a339912de12d4d888e235e776758077fbb5739ae0c711009d4ffa42"
     }
   }

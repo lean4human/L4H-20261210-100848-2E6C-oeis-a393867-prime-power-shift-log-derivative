@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime in increasing order, with $p_1=2$.",
+      "id": "prime-index",
+      "lean_fragment": "Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F(x)\\in\\mathbb{Z}[[x]]$ have $F(0)=1$",
+      "id": "integer-normalized-series",
+      "lean_fragment": "∀ (F : PowerSeries ℤ), constantCoeff F = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and satisfy the following recurrence for every integer $m\\ge 1$. This is the defining recurrence for the generating series of OEIS A393866.\n$$\n[x^m]F(x)^{p_m}=p_m[x^{m-1}]F(x)^{p_m}.\n$$",
+      "id": "recurrence",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n →\n      coeff n (F ^ Nat.nth Nat.Prime (n - 1)) =\n        (Nat.nth Nat.Prime (n - 1) : ℤ) * coeff (n - 1) (F ^ Nat.nth Nat.Prime (n - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, define the $n$th term of OEIS A393867 by $a(n)=[x^{n-1}]\\frac{F'(x)}{F(x)}$, where $[x^k]$ extracts the coefficient of $x^k$ and $F'$ is the formal derivative.",
+      "id": "logarithmic-derivative-index",
+      "lean_fragment": "coeff (n - 1) (PowerSeries.derivative (R := ℤ) F * invOfUnit F 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>1$, $p_n\\mid a(n)$.",
+      "id": "divisibility-conjecture",
+      "lean_fragment": "∀ n : ℕ, 1 < n →\n      (Nat.nth Nat.Prime (n - 1) : ℤ) ∣\n        coeff (n - 1) (PowerSeries.derivative (R := ℤ) F * invOfUnit F 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-19183b4f5c10fb9289cab6842ee3593485a2e0a1",
+  "reading": {
+    "en": {
+      "contribution": "The registered target expresses the complete first COMMENTS conjecture using normalized integer formal power series and the one-based sequence index.",
+      "credit": "Paul D. Hanna’s entry is dated March 29, 2026. TrureTuring supplies the complete formal solution hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The conjecture relates prime powers in the defining recurrence of A393866 to integer divisibility of the logarithmic-derivative sequence A393867.",
+      "statement": "Let $p_n$ be the $n$th prime in increasing order, with $p_1=2$. Let $F(x)\\in\\mathbb{Z}[[x]]$ have $F(0)=1$ and satisfy the following recurrence for every integer $m\\ge 1$. This is the defining recurrence for the generating series of OEIS A393866.\n$$\n[x^m]F(x)^{p_m}=p_m[x^{m-1}]F(x)^{p_m}.\n$$\n\nFor $n\\ge 1$, define the $n$th term of OEIS A393867 by $a(n)=[x^{n-1}]\\frac{F'(x)}{F(x)}$, where $[x^k]$ extracts the coefficient of $x^k$ and $F'$ is the formal derivative. Prove that for every integer $n>1$, $p_n\\mid a(n)$.",
+      "title": "Hanna’s prime divisibility conjecture for OEIS A393867"
+    },
+    "zh": {
+      "contribution": "登记命题以常数项为一的整数形式幂级数、一基质数与数列下标，完整表达 COMMENTS 第一条整除猜想。",
+      "credit": "Paul D. Hanna 的数列条目日期为 2026 年 3 月 29 日。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 hanna_conjecture 中给出完整形式化证明。",
+      "motivation": "这一猜想将 A393866 定义递推式中的质数次幂与 A393867 对数导数数列各项的整数整除性联系起来。",
+      "statement": "设 $p_n$ 是按从小到大排列的第 $n$ 个质数，其中 $p_1=2$。设 $F(x)\\in\\mathbb{Z}[[x]]$ 满足 $F(0)=1$，并且对每个整数 $m\\ge 1$ 满足 OEIS A393866 生成级数的定义递推式\n$$\n[x^m]F(x)^{p_m}=p_m[x^{m-1}]F(x)^{p_m}.\n$$\n\n对 $n\\ge 1$，定义 OEIS A393867 的第 $n$ 项为 $a(n)=[x^{n-1}]\\frac{F'(x)}{F(x)}$，其中 $[x^k]$ 表示取 $x^k$ 的系数，$F'$ 表示形式导数。证明对每个整数 $n>1$，都有 $p_n\\mid a(n)$。",
+      "title": "Hanna 的 OEIS A393867 质数整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100848-2E6C-oeis-a393867-prime-power-shift-log-derivative",
+  "review_scope": {
+    "boundary_cases": "The recurrence includes m = 1. A393867 has offset one, and the divisibility conjecture begins at n = 2. Each n−1 index is well-defined in that range.",
+    "correspondence": {
+      "conclusion": "For every integer n strictly greater than one, the nth prime divides the degree n−1 coefficient of the formal logarithmic derivative over ℤ.",
+      "correspondence": "The README gives identical domains and bounds to Target.lean. The source PROG multiplies F′/F by x, which accounts for the degree n−1 used in Lean.",
+      "definitions": "The A393866 normalized integer formal series satisfies the coefficient recurrence and determines A393867 by the coefficient of degree n−1 of F′/F.",
+      "hypotheses": "The series belongs to PowerSeries ℤ, its constant coefficient equals one, and the A393866 equation holds for every positive integer recurrence index.",
+      "reviewer": "site-review-yxP-oaFAJ8uAZ2boDNKN1SDc3rC5snKKSszy-v8nay8",
+      "scope": "The complete first COMMENTS conjecture is registered. The second COMMENT on oddness is an independent target with its own permanent problem ID.",
+      "source_statement": "A393867 COMMENTS first entry states “Conjecture: a(n) is divisible by prime(n) for n > 1.” The same source specifies the series and offset."
+    },
+    "dependencies": "Target imports Mathlib power series derivative, inverse and prime counting modules. The fixed upstream theorem supplies a complete positive-direction solution via the same definitions.",
+    "domains": "All series and sequence coefficients are integers, with natural numbers representing the positive recurrence and term indices.",
+    "nonvacuity": "The fixed upstream generating_equation establishes existence of the normalized integer series and generating_unique establishes its uniqueness.",
+    "preparer": "site-publication-19183b4f5c10fb9289cab6842ee3593485a2e0a1",
+    "reviewer": "site-review-yxP-oaFAJ8uAZ2boDNKN1SDc3rC5snKKSszy-v8nay8",
+    "source_sha256": "bca736667477dd1f0bb81390143789a7b476e463f40987303a562597020dc763",
+    "target_digest": "88cfb1614a339912de12d4d888e235e776758077fbb5739ae0c711009d4ffa42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A393867, COMMENTS, first entry, “Conjecture: a(n) is divisible by prime(n) for n > 1.” The sequence definition is in NAME and OFFSET. The recurrence and normalization of F are in EXAMPLE, and PROG uses x F′/F.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited with the conjecture in OEIS A393867. TrureTuring proves divisibility for every n > 1 in D5.S1.Recurrence.Parity.PrimePowerShiftLogDerivative.hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The declarations generating_equation and generating_unique identify the series with the recurrence in the OEIS entry.",
+    "revision": "19183b4f5c10fb9289cab6842ee3593485a2e0a1",
+    "sha256": "bca736667477dd1f0bb81390143789a7b476e463f40987303a562597020dc763"
+  },
+  "source_digest": "bca736667477dd1f0bb81390143789a7b476e463f40987303a562597020dc763",
+  "sources": {
+    "README.md": {
+      "sha256": "bca736667477dd1f0bb81390143789a7b476e463f40987303a562597020dc763"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.NumberTheory.PrimeCounting\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : PowerSeries ℤ), constantCoeff F = 1 →\n    (∀ n : ℕ, 1 ≤ n →\n      coeff n (F ^ Nat.nth Nat.Prime (n - 1)) =\n        (Nat.nth Nat.Prime (n - 1) : ℤ) * coeff (n - 1) (F ^ Nat.nth Nat.Prime (n - 1))) →\n    ∀ n : ℕ, 1 < n →\n      (Nat.nth Nat.Prime (n - 1) : ℤ) ∣\n        coeff (n - 1) (PowerSeries.derivative (R := ℤ) F * invOfUnit F 1)\n",
+    "state": "preparing",
+    "target_digest": "88cfb1614a339912de12d4d888e235e776758077fbb5739ae0c711009d4ffa42"
+  },
+  "target_id": "proposition"
+}

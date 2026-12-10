@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the subtraction gives zero and the first prime is 2. The conclusion starts at n = 2, with the prime 3.",
+      "clause": "prime-index",
+      "conclusion": "The exponent and divisor use the same one-based prime expression in every occurrence, matching prime(n) in the OEIS text.",
+      "definitions": "Mathlib Nat.nth Nat.Prime is zero-based, so subtracting one from n gives the increasing one-based prime enumeration p_n.",
+      "dependencies": "Mathlib.NumberTheory.PrimeCounting supplies the prime enumeration, and the upstream definition prime is textually the same expression.",
+      "hypotheses": "The recurrence requires its index to be at least one, and the divisibility claim requires its index to be strictly above one.",
+      "nonvacuity": "The prime enumeration is defined for every natural index. The normalized series exists by generating_equation in the cited module.",
+      "quantifiers": "Every index is an integer in a positive range, so its representation as a natural number preserves the whole source domain.",
+      "scope_and_credit": "The notation formalizes the prime indices used by Hanna in A393866 NAME and A393867 COMMENTS, with no change of domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree zero coefficient is fixed at one and is a unit in ℤ, so the formal inverse used in the conclusion is defined.",
+      "clause": "integer-normalized-series",
+      "conclusion": "The normalized series is the object whose logarithmic derivative coefficients are tested for the asserted integer divisibility.",
+      "definitions": "PowerSeries ℤ represents integer formal series, and constantCoeff F = 1 states exactly F(0) = 1 as shown by HTML line 254.",
+      "dependencies": "Mathlib power series and inverse definitions encode this algebraic domain. The upstream generating_equation and generating_unique establish existence and uniqueness.",
+      "hypotheses": "Both the integer coefficient ring and the constant coefficient normalization are explicitly imposed before the recurrence and conclusion.",
+      "nonvacuity": "The cited generating_equation constructs a normalized integer series satisfying the full recurrence, and generating_unique identifies every such series.",
+      "quantifiers": "The target ranges over every integer formal power series satisfying the two defining conditions, identifying the uniquely specified generating series.",
+      "scope_and_credit": "The source EXAMPLE explicitly displays F with constant term 1, and the dossier identifies F as the integer series of A393866.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the formula uses coefficient zero on the right. Natural subtraction agrees with ordinary subtraction in the required range.",
+      "clause": "recurrence",
+      "conclusion": "The equality is exactly the expansion of the source coefficient of F(x)^prime(n) times (1 - prime(n)*x) being zero at degree n.",
+      "definitions": "The coefficient function coeff n extracts degree n, and the power is raised to the one-based nth prime, which is identical in both occurrences.",
+      "dependencies": "The recurrence uses integer coefficients and natural powers in Mathlib PowerSeries, with generating_unique at lines 155–169 matching the same equation.",
+      "hypotheses": "The recurrence is imposed on the same normalized series F for all indices as a single premise preceding the divisibility assertion.",
+      "nonvacuity": "The upstream generating_equation at lines 143–153 supplies the full family of equalities and constant coefficient one for a concrete series.",
+      "quantifiers": "The recurrence holds at every positive integer m in the README and OEIS NAME, represented by a universally quantified natural n with 1 ≤ n.",
+      "scope_and_credit": "The original recurrence is given by Hanna in A393866 NAME as linked in A393867 HTML line 131 and in the EXAMPLE at line 256.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term uses coefficient zero of F′/F and equals 1 in the displayed example. At n = 2 the tested coefficient is degree one.",
+      "clause": "logarithmic-derivative-index",
+      "conclusion": "Taking coeff (n - 1) realizes the sequence definition a(n) exactly. The degree shift follows from the source PROG x*Ser(F)′/Ser(F).",
+      "definitions": "Since constantCoeff F = 1, invOfUnit F 1 is the formal reciprocal. The product of derivative F and this reciprocal is F′/F.",
+      "dependencies": "Mathlib PowerSeries.derivative and invOfUnit are imported. The cited upstream logDerivative uses those same operations over ℤ.",
+      "hypotheses": "The constant coefficient normalization guarantees an invertible series over the integers, whose derivative and inverse retain integer coefficients.",
+      "nonvacuity": "The normalized generatingSeries exists and the upstream logDerivative and a393867 definitions at lines 175–178 realize all these terms.",
+      "quantifiers": "The sequence begins at n = 1 according to OFFSET 1,2 and the definition makes sense at every positive index used by the conjecture.",
+      "scope_and_credit": "The definition follows Hanna’s A393867 NAME, OFFSET, EXAMPLE and PROG. The dossier also records the separate shifted A393866 printed formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source excludes n = 1, where a(1) = 1 and p_1 = 2. The statement includes n = 2 and all subsequent indices.",
+      "clause": "divisibility-conjecture",
+      "conclusion": "The relation (Nat.nth Nat.Prime (n - 1) : ℤ) ∣ coeff (n - 1) (...) precisely states that prime(n) divides a(n).",
+      "definitions": "Integer divisibility has p_n as the divisor and the integer coefficient of degree n−1 of the formal logarithmic derivative as the dividend.",
+      "dependencies": "The cited generating_unique transports the arbitrary F to generatingSeries, and hanna_conjecture concludes the stated integer divisibility by definition.",
+      "hypotheses": "The normalization and complete recurrence are the only premises on F. They determine the series used in the original conjecture.",
+      "nonvacuity": "By generating_equation and generating_unique the premises have a unique witness. The theorem hanna_conjecture covers every required index for that witness.",
+      "quantifiers": "The first COMMENTS conjecture is universal over all n > 1. Target.lean expresses exactly that range using ∀ n : ℕ, 1 < n.",
+      "scope_and_credit": "Hanna posed this first COMMENTS conjecture in the 2026 entry. TrureTuring supplies the full formal proof. The second COMMENTS conjecture on oddness has its own problem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f93532959b57c176445ad2a217f32638b276b14c5b54c1088d480623e647daa",
+  "repository": "lean4human/L4H-20261210-100848-2E6C-oeis-a393867-prime-power-shift-log-derivative",
+  "reviewer_operation": "site-review-yxP-oaFAJ8uAZ2boDNKN1SDc3rC5snKKSszy-v8nay8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the frozen README and Target at revision 19183b4f5c10fb9289cab6842ee3593485a2e0a1. The OEIS A393867 archived HTML NAME line 131 defines the linked A393866 recurrence, OFFSET line 184 gives the one-based term index, COMMENTS line 200 states the complete divisibility conjecture, EXAMPLE lines 250–256 supply the normalized series and logarithmic coefficients, and PROG lines 292–296 confirms the degree shift and test starting at n = 2. Every source condition is represented by the five anchored clauses. The second COMMENTS entry at line 202 asks the independent oddness conjecture, assigned to L4H-20261210-100841-2E6A-HannaA393867AllTermsOdd in import-queue.tsv line 511. The dossier records A393866 FORMULA (2) as a separate printed degree-n variant. The present target captures the entire first A393867 comment.",
+  "source_digest": "bca736667477dd1f0bb81390143789a7b476e463f40987303a562597020dc763",
+  "target_id": "proposition"
+}

@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100848-2E6C-oeis-a393867-prime-power-shift-log-derivative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p_n$ be the $n$th prime in increasing order, with $p_1=2$. Let $F(x)\\in\\mathbb{Z}[[x]]$ have $F(0)=1$ and satisfy the following recurrence for every integer $m\\ge 1$. This is the defining recurrence for the generating series of OEIS A393866.\n$$\n[x^m]F(x)^{p_m}=p_m[x^{m-1}]F(x)^{p_m}.\n$$\n\nFor $n\\ge 1$, define the $n$th term of OEIS A393867 by $a(n)=[x^{n-1}]\\frac{F'(x)}{F(x)}$, where $[x^k]$ extracts the coefficient of $x^k$ and $F'$ is the formal derivative. Prove that for every integer $n>1$, $p_n\\mid a(n)$.",
+          "title": "Hanna’s prime divisibility conjecture for OEIS A393867",
+          "value": "The conjecture links the prime exponents in the recurrence for OEIS A393866 to divisibility of the corresponding logarithmic-derivative coefficients."
+        },
+        "zh": {
+          "statement": "设 $p_n$ 是按从小到大排列的第 $n$ 个质数，其中 $p_1=2$。设 $F(x)\\in\\mathbb{Z}[[x]]$ 满足 $F(0)=1$，并且对每个整数 $m\\ge 1$ 满足 OEIS A393866 生成级数的定义递推式\n$$\n[x^m]F(x)^{p_m}=p_m[x^{m-1}]F(x)^{p_m}.\n$$\n\n对 $n\\ge 1$，定义 OEIS A393867 的第 $n$ 项为 $a(n)=[x^{n-1}]\\frac{F'(x)}{F(x)}$，其中 $[x^k]$ 表示取 $x^k$ 的系数，$F'$ 表示形式导数。证明对每个整数 $n>1$，都有 $p_n\\mid a(n)$。",
+          "title": "Hanna 的 OEIS A393867 质数整除猜想",
+          "value": "这个猜想把 OEIS A393866 递推式中的质数指数与相应对数导数系数的整除性联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A393867, COMMENTS, first entry, “Conjecture: a(n) is divisible by prime(n) for n > 1.” The sequence definition is in NAME and OFFSET. The recurrence and normalization of F are in EXAMPLE, and PROG uses x F′/F.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited with the conjecture in OEIS A393867. TrureTuring proves divisibility for every n > 1 in D5.S1.Recurrence.Parity.PrimePowerShiftLogDerivative.hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The declarations generating_equation and generating_unique identify the series with the recurrence in the OEIS entry.",
+        "revision": "19183b4f5c10fb9289cab6842ee3593485a2e0a1",
+        "sha256": "bca736667477dd1f0bb81390143789a7b476e463f40987303a562597020dc763"
+      },
+      "state": "preparing",
+      "target_digest": "88cfb1614a339912de12d4d888e235e776758077fbb5739ae0c711009d4ffa42"
+    }
+  }
 }
